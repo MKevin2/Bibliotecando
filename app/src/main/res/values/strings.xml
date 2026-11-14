@@ -11,4 +11,16 @@
     <string name="Tab_Concluídos">Concluídos</string>
     <string name="Tab_Andamento">Andamento</string>
     <string name="Titulo_MinhaEstante">Minha Estante</string>
+    <string name="Tv_NovoLivro"> Adicionar Livro</string>
+    <string name="Autor_NovoLivro">Autor: </string>
+    <string name="Titulo_NovoLivro">Título: </string>
+    <string name="Status_NovoLivro">Status de Leitura: </string>
+    <string name="Quantidade_NovoLivro">Quantidade de Páginas: </string>
+    <string name="Titulo_Placeholder_NovoLivro">Ex.: Dom Casmurro</string>
+    <string name="Autor_Placeholder_NovoLivro">Ex.: Machado de Assis</string>
+    <string name="Quantidade_Placeholder_NovoLivro">Ex.: 400</string>
+    <string name="BtnSalvar">Salvar</string>
+    <string name="BtnVoltar">←</string>
+    <string name="Tv_Detalhes">Detalhes</string>
+    <string name="BtnProgresso">Atualizar Progresso</string>
 </resources>

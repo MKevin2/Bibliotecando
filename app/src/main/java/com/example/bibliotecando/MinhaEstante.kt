@@ -141,7 +141,7 @@ class MinhaEstante : AppCompatActivity() {
 
             // Cria um diálogo de confirmação
             android.app.AlertDialog.Builder(this)
-                .setTitle("Terminar sessão")
+                .setTitle("Encerrar Sessão")
                 .setMessage("Tem certeza de que deseja sair da sua conta?")
                 .setPositiveButton("Sim") { _, _ ->
 

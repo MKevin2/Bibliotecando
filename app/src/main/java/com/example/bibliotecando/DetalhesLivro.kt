@@ -101,7 +101,7 @@ class DetalhesLivro : AppCompatActivity() {
     ) {
 
         tvProgresso.text =
-            "Progresso: $paginasLidas / $totalPaginas pág."
+            "Progresso: $paginasLidas / $totalPaginas pág"
 
         progressLeitura.max = totalPaginas
         progressLeitura.progress = paginasLidas

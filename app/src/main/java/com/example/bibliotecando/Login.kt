@@ -57,8 +57,8 @@ class Login : AppCompatActivity() {
             AlertDialog.Builder(this)
                 .setTitle("Finalizar aplicativo")
                 .setMessage("Deseja realmente sair do aplicativo?")
-                .setNegativeButton("CANCELAR", null)
-                .setPositiveButton("SAIR") { _, _ ->
+                .setNegativeButton("Cancelar", null)
+                .setPositiveButton("Sair") { _, _ ->
                     finishAffinity()
                 }
                 .show()

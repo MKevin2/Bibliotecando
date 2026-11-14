@@ -38,11 +38,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Detalhes"
+                android:gravity="center"
+                android:text="@string/Tv_Detalhes"
                 android:textColor="@android:color/black"
                 android:textSize="20sp"
-                android:textStyle="bold"
-                android:gravity="center"/>
+                android:textStyle="bold" />
 
             <View
                 android:layout_width="32dp"
@@ -169,11 +169,11 @@
             android:layout_height="48dp"
             android:layout_alignParentBottom="true"
             android:layout_marginTop="24dp"
-            android:text="Atualizar Progresso"
+            android:backgroundTint="@color/Roxo_Fundo"
+            android:text="@string/BtnProgresso"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textStyle="bold"
-            android:backgroundTint="#5048E5"/>
+            android:textStyle="bold" />
 
     </RelativeLayout>
 
