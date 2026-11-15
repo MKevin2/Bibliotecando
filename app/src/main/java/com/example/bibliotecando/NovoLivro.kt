@@ -1,6 +1,5 @@
 package com.example.bibliotecando
 
-import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -14,8 +13,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.firestore.FirebaseFirestore
 
 class NovoLivro : AppCompatActivity() {
+
+    private val db = FirebaseFirestore.getInstance()
 
     private lateinit var btVoltar: TextView
     private lateinit var btSalvarLivro: Button
@@ -28,10 +30,8 @@ class NovoLivro : AppCompatActivity() {
     private lateinit var ivCapaPreview: ImageView
     private lateinit var tvTextoCapa: TextView
 
-    // Guarda o caminho (URI) da imagem selecionada
     private var capaUri: Uri? = null
 
-    // Registra o contrato para abrir a galeria do celular
     private val selecionarImagemLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
@@ -39,7 +39,7 @@ class NovoLivro : AppCompatActivity() {
             capaUri = uri
             ivCapaPreview.setImageURI(uri)
             ivCapaPreview.visibility = View.VISIBLE
-            tvTextoCapa.text = "Capa selecionada (toque para alterar)"
+            tvTextoCapa.text = "Capa selecionada (Toque para Alterar)"
             tvTextoCapa.setTextColor(android.graphics.Color.parseColor("#1F2937"))
         }
     }
@@ -93,18 +93,32 @@ class NovoLivro : AppCompatActivity() {
             } else if (totalPaginas == null || totalPaginas <= 0) {
                 Toast.makeText(this, "Informe uma Quantidade Válida de Páginas!", Toast.LENGTH_SHORT).show()
             } else {
-                val resultado = Intent().apply {
-                    putExtra("titulo", titulo)
-                    putExtra("autor", autor)
-                    putExtra("totalPaginas", totalPaginas)
-                    putExtra("status", status)
-                    // Envia o endereço da imagem como String (ou null se o usuário não escolheu)
-                    putExtra("capaUri", capaUri?.toString())
-                }
+                // 3. ENTRA AQUI (substituindo o antigo bloco de Intent/setResult)
+                btSalvarLivro.isEnabled = false
 
-                setResult(RESULT_OK, resultado)
-                Toast.makeText(this, "Livro Cadastrado com Sucesso!", Toast.LENGTH_SHORT).show()
-                finish()
+                val paginasIniciais = if (status == "Lido") totalPaginas else 0
+
+                val novoLivro = Livro(
+                    titulo = titulo,
+                    autor = autor,
+                    totalPaginas = totalPaginas,
+                    paginasLidas = paginasIniciais,
+                    status = status,
+                    capaUri = capaUri?.toString() ?: ""
+                )
+
+                db.collection("livros")
+                    .add(novoLivro)
+                    .addOnSuccessListener { documentReference ->
+                        documentReference.update("id", documentReference.id)
+
+                        Toast.makeText(this, "Livro Cadastrado com Sucesso!", Toast.LENGTH_SHORT).show()
+                        finish()
+                    }
+                    .addOnFailureListener { e ->
+                        btSalvarLivro.isEnabled = true
+                        Toast.makeText(this, "Erro ao salvar: ${e.message}", Toast.LENGTH_SHORT).show()
+                    }
             }
         }
     }

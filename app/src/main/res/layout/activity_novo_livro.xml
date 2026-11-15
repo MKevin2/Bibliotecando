@@ -217,7 +217,7 @@
         android:layout_height="50dp"
         android:layout_alignParentBottom="true"
         android:layout_marginTop="12dp"
-        android:backgroundTint="#5048E5"
+        android:backgroundTint="@color/cor_estante"
         android:text="@string/BtnSalvar"
         android:textAllCaps="false"
         android:textColor="@android:color/white"

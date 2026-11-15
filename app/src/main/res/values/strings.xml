@@ -3,7 +3,7 @@
     <string name="contentDescriptionLogo">Logo Bibliotecando</string>
     <string name="Lg_Titulo">Bem-vindo!</string>
     <string name="Lg_SubTitulo">Faça login para sincronizar.</string>
-    <string name="Lg_Email">E-mail do Usuário</string>
+    <string name="Lg_Email">user@mail.com</string>
     <string name="Lg_Senha">••••••••</string>
     <string name="Btn_Entrar">Entrar</string>
     <string name="Btn_Sair">➜ Sair</string>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "862079624992",
+    "project_id": "bibliotecando-59706",
+    "storage_bucket": "bibliotecando-59706.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:862079624992:android:ad818dbba4c8fbbbce5945",
+        "android_client_info": {
+          "package_name": "com.example.bibliotecando"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAL26ZDDYecBNC4Wn2E6w9ru7PErRTi8nU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

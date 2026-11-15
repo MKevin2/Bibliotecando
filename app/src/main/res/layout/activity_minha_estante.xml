@@ -55,7 +55,7 @@
                         android:layout_height="wrap_content"
                         android:paddingBottom="6dp"
                         android:text="Lendo"
-                        android:textColor="#F57C00"
+                        android:textColor="#1976D2"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -63,7 +63,7 @@
                         android:id="@+id/lineLendo"
                         android:layout_width="match_parent"
                         android:layout_height="2dp"
-                        android:background="#FFF3E0" />
+                        android:background="#1976D2" />
                 </LinearLayout>
 
                 <!-- Aba 2: Lidos -->
@@ -161,60 +161,28 @@
             android:layout_marginBottom="16dp" />
     </LinearLayout>
 
-    <!-- Card do Livro -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/cardBook"
+    <!-- Lista dinâmica de Livros -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvLivros"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="match_parent"
+        android:layout_above="@id/dividerFooter"
         android:layout_below="@id/layoutTop"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="0dp"
-        app:cardBackgroundColor="#F9FAFB"
-        app:strokeWidth="1dp"
-        app:strokeColor="#E5E7EB">
+        android:clipToPadding="false"
+        android:paddingBottom="72dp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:padding="12dp">
-
-            <!-- Alterado de View para ImageView para exibir a foto da capa -->
-            <ImageView
-                android:id="@+id/Capa"
-                android:layout_width="45dp"
-                android:layout_height="56dp"
-                android:background="#D1D5DB"
-                android:scaleType="centerCrop" />
-
-            <!-- Informações do Livro -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginLeft="12dp">
-
-                <TextView
-                    android:id="@+id/Titulo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="4dp"
-                    android:text="Clean Code"
-                    android:textColor="@android:color/black"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/Autor"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pág. 120/450"
-                    android:textColor="#6B7280"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+    <!-- Mensagem de Estante Vazia -->
+    <TextView
+        android:id="@+id/txtEmptyState"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/layoutTop"
+        android:gravity="center"
+        android:text="Nenhum livro cadastrado nesta categoria."
+        android:textColor="#A0A4B0"
+        android:textSize="16sp"
+        android:visibility="gone"
+        android:layout_marginTop="48dp" />
 
     <!-- Linha horizontal simples (HR) acima do rodapé -->
     <View
@@ -235,10 +203,10 @@
         android:layout_alignParentRight="true"
         android:layout_marginBottom="12dp"
         android:src="@android:drawable/ic_input_add"
-        app:backgroundTint="#5048E5"
-        app:tint="@android:color/white"
+        app:backgroundTint="@color/cor_estante"
         app:elevation="0dp"
         app:pressedTranslationZ="0dp"
+        app:tint="@android:color/white"
         app:useCompatPadding="false" />
 
     <!-- Botão de Sair no Rodapé -->
