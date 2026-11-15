@@ -2,5 +2,17 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="Roxo_Fundo">#1f1c4a</color>
+    <color name="Roxo_Fundo">#5048e5</color>
+
+    <color name="cor_quero_ler">#1976D2</color>
+    <color name="cor_quero_ler_fundo">#E3F2FD</color>
+
+    <color name="cor_lidos">#2E7D32</color>
+    <color name="cor_lidos_fundo">#E8F5E9</color>
+
+    <color name="cor_lendo">#F57C00</color>
+    <color name="cor_lendo_fundo">#FFF3E0</color>
+
+    <color name="cor_estante">#8E24AA</color>
+    <color name="cor_estante_fundo">#F3E5F5</color>
 </resources>

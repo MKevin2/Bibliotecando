@@ -10,6 +10,17 @@
     android:paddingRight="32dp"
     android:background="@android:color/white">
 
+    <!-- Imagem de Perfil / Logo Redonda -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imageView2"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="74dp"
+        android:scaleType="centerCrop"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
+        app:srcCompat="@mipmap/ic_launcher_round" />
+
     <!-- Título Principal -->
     <TextView
         android:layout_width="match_parent"

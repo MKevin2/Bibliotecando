@@ -21,104 +21,136 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="40dp"
             android:layout_marginBottom="16dp"
             android:text="@string/Titulo_MinhaEstante"
             android:textColor="@android:color/black"
             android:textSize="22sp"
             android:textStyle="bold" />
 
-        <!-- Abas de Navegação -->
-        <LinearLayout
+        <!-- Abas de Navegação com rolagem horizontal para caber as 4 opções -->
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:scrollbars="none">
 
-            <!-- Aba Andamento -->
             <LinearLayout
-                android:id="@+id/tabAndamento"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginRight="20dp"
-                android:clickable="true"
-                android:focusable="true">
+                android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/txtAndamento"
+                <!-- Aba 1: Lendo -->
+                <LinearLayout
+                    android:id="@+id/tabLendo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingBottom="6dp"
-                    android:text="@string/Tab_Andamento"
-                    android:textColor="#5048E5"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:layout_marginRight="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
 
-                <!-- Linha indicadora de Andamento -->
-                <View
-                    android:id="@+id/lineAndamento"
-                    android:layout_width="75dp"
-                    android:layout_height="2dp"
-                    android:background="#5048E5" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/txtLendo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="Lendo"
+                        android:textColor="#F57C00"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
 
-            <!-- Aba Concluídos -->
-            <LinearLayout
-                android:id="@+id/tabConcluidos"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginRight="20dp"
-                android:layout_gravity="center_vertical"
-                android:clickable="true"
-                android:focusable="true">
+                    <View
+                        android:id="@+id/lineLendo"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="#FFF3E0" />
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtConcluidos"
+                <!-- Aba 2: Lidos -->
+                <LinearLayout
+                    android:id="@+id/tabLidos"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingBottom="6dp"
-                    android:text="@string/Tab_Concluídos"
-                    android:textColor="#A0A4B0"
-                    android:textSize="14sp"
-                    android:textStyle="normal" />
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginRight="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
 
-                <!-- Linha indicadora de Concluídos (invisível inicialmente) -->
-                <View
-                    android:id="@+id/lineConcluidos"
-                    android:layout_width="75dp"
-                    android:layout_height="2dp"
-                    android:background="@android:color/transparent" />
-            </LinearLayout>
+                    <TextView
+                        android:id="@+id/txtLidos"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="Lidos"
+                        android:textColor="#A0A4B0"
+                        android:textSize="14sp"
+                        android:textStyle="normal" />
 
-            <!-- Aba Quero ler -->
-            <LinearLayout
-                android:id="@+id/tabQueroLer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_gravity="center_vertical"
-                android:clickable="true"
-                android:focusable="true">
+                    <View
+                        android:id="@+id/lineLidos"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@android:color/transparent" />
+                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/txtQueroLer"
+                <!-- Aba 3: Quero Ler -->
+                <LinearLayout
+                    android:id="@+id/tabQueroLer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingBottom="6dp"
-                    android:text="@string/Tab_QueroLer"
-                    android:textColor="#A0A4B0"
-                    android:textSize="14sp"
-                    android:textStyle="normal" />
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginRight="20dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
 
-                <!-- Linha indicadora de Quero ler (invisível inicialmente) -->
-                <View
-                    android:id="@+id/lineQueroLer"
-                    android:layout_width="75dp"
-                    android:layout_height="2dp"
-                    android:background="@android:color/transparent" />
+                    <TextView
+                        android:id="@+id/txtQueroLer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="Quero Ler"
+                        android:textColor="#A0A4B0"
+                        android:textSize="14sp"
+                        android:textStyle="normal" />
+
+                    <View
+                        android:id="@+id/lineQueroLer"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@android:color/transparent" />
+                </LinearLayout>
+
+                <!-- Aba 4: Minha Estante -->
+                <LinearLayout
+                    android:id="@+id/tabMinhaEstante"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/txtMinhaEstante"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="6dp"
+                        android:text="Minha Estante"
+                        android:textColor="#A0A4B0"
+                        android:textSize="14sp"
+                        android:textStyle="normal" />
+
+                    <View
+                        android:id="@+id/lineMinhaEstante"
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="@android:color/transparent" />
+                </LinearLayout>
+
             </LinearLayout>
-        </LinearLayout>
+        </HorizontalScrollView>
 
         <!-- Linha divisória fina abaixo das abas -->
         <View
@@ -148,11 +180,13 @@
             android:gravity="center_vertical"
             android:padding="12dp">
 
-            <!-- Capa Fictícia do Livro -->
-            <View
+            <!-- Alterado de View para ImageView para exibir a foto da capa -->
+            <ImageView
+                android:id="@+id/Capa"
                 android:layout_width="45dp"
                 android:layout_height="56dp"
-                android:background="#D1D5DB" />
+                android:background="#D1D5DB"
+                android:scaleType="centerCrop" />
 
             <!-- Informações do Livro -->
             <LinearLayout
@@ -162,20 +196,22 @@
                 android:layout_marginLeft="12dp">
 
                 <TextView
+                    android:id="@+id/Titulo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
                     android:text="Clean Code"
-                    android:textSize="15sp"
-                    android:textStyle="bold"
                     android:textColor="@android:color/black"
-                    android:layout_marginBottom="4dp" />
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/Autor"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pág. 120/450"
-                    android:textSize="12sp"
-                    android:textColor="#6B7280" />
+                    android:textColor="#6B7280"
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
@@ -205,7 +241,7 @@
         app:pressedTranslationZ="0dp"
         app:useCompatPadding="false" />
 
-    <!-- Botão de Sair no Rodapé (Movido para o final) -->
+    <!-- Botão de Sair no Rodapé -->
     <LinearLayout
         android:id="@+id/layoutLogout"
         android:layout_width="wrap_content"

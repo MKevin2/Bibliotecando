@@ -89,7 +89,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="28dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/Autor_NovoLivro"
                 android:textColor="#374151"
@@ -115,26 +115,34 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="28dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/Status_NovoLivro"
                 android:textColor="#374151"
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <Spinner
+            <!-- Menu com Opções -->
+            <AutoCompleteTextView
                 android:id="@+id/spStatus"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:background="@drawable/bg_campo"
-                android:paddingLeft="8dp"
-                android:paddingRight="8dp" />
+
+                android:background="@drawable/bg_input"
+                android:focusable="false"
+                android:clickable="true"
+                android:inputType="none"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:textColor="#1F2937"
+                android:textSize="14sp"
+                android:textColorHint="#A0A4B0" />
 
             <!-- Campo Total de Páginas -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="28dp"
                 android:layout_marginBottom="8dp"
                 android:text="@string/Quantidade_NovoLivro"
                 android:textColor="#374151"
@@ -155,6 +163,48 @@
                 android:textColor="#111827"
                 android:textColorHint="#9CA3AF"
                 android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="8dp"
+                android:text="Capa: "
+                android:textColor="#374151"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- Área clicável para subir o arquivo -->
+            <LinearLayout
+                android:id="@+id/layoutSelecionarCapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="50dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_input"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <ImageView
+                    android:id="@+id/ivCapaPreview"
+                    android:layout_width="45dp"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="12dp"
+                    android:scaleType="centerCrop"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvTextoCapa"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Toque para escolher uma imagem..."
+                    android:textColor="#A0A4B0"
+                    android:textSize="14sp" />
+            </LinearLayout>
 
         </LinearLayout>
 

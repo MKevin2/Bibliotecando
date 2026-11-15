@@ -11,6 +11,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.util.Patterns
+import android.widget.Toast
 
 class Login : AppCompatActivity() {
 
@@ -43,14 +45,25 @@ class Login : AppCompatActivity() {
             val usuario = etEmail.text.toString().trim()
             val senha = etPassword.text.toString()
 
-            if (usuario == "biblio@mail.com" && senha == "1234") {
+            if (usuario.isEmpty()) {
+                Toast.makeText(this, "Por favor, Digite o E-mail!", Toast.LENGTH_SHORT).show()
+                etEmail.requestFocus()
+            } else if (!usuario.contains("@")) {
+                Toast.makeText(this, "Digite um E-mail Válido!", Toast.LENGTH_SHORT).show()
+                etEmail.requestFocus()
+            } else if (senha.isEmpty()) {
+                Toast.makeText(this, "Por favor, Digite a Senha!", Toast.LENGTH_SHORT).show()
+                etPassword.requestFocus()
+            } else if (usuario == "biblio@mail.com" && senha == "1234") {
+                Toast.makeText(this, "Login Realizado com Sucesso!", Toast.LENGTH_SHORT).show()
                 val intent = Intent(this, MinhaEstante::class.java)
                 startActivity(intent)
                 finish()
             } else {
-                tvMensagem.text = "Usuário ou Senha Inválidos!"
+                Toast.makeText(this, "Usuário ou Senha Inválidos!", Toast.LENGTH_SHORT).show()
+                etEmail.requestFocus()
+                etEmail.selectAll()
             }
-
         }
 
         btSair.setOnClickListener {

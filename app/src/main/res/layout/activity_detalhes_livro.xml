@@ -7,9 +7,10 @@
     android:background="@android:color/white"
     android:fillViewport="true">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
         android:paddingLeft="24dp"
         android:paddingRight="24dp"
         android:paddingTop="32dp"
@@ -20,19 +21,19 @@
             android:id="@+id/layoutHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/btVoltar"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="←"
-                android:textSize="26sp"
-                android:textColor="#6B7280"
-                android:padding="4dp"
                 android:clickable="true"
-                android:focusable="true"/>
+                android:focusable="true"
+                android:padding="4dp"
+                android:text="←"
+                android:textColor="#6B7280"
+                android:textSize="26sp" />
 
             <TextView
                 android:layout_width="0dp"
@@ -46,68 +47,99 @@
 
             <View
                 android:layout_width="32dp"
-                android:layout_height="32dp"/>
-
+                android:layout_height="32dp" />
         </LinearLayout>
 
-        <!-- Capa do Livro -->
-        <View
+        <!-- Capa do Livro (ImageView para suportar imagem da galeria) -->
+        <ImageView
             android:id="@+id/imgCapa"
-            android:layout_width="70dp"
-            android:layout_height="90dp"
-            android:layout_below="@id/layoutHeader"
-            android:layout_centerHorizontal="true"
+            android:layout_width="80dp"
+            android:layout_height="105dp"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="20dp"
-            android:background="#D1D5DB"/>
+            android:background="#D1D5DB"
+            android:scaleType="centerCrop" />
 
         <!-- Título -->
         <TextView
             android:id="@+id/tvTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/imgCapa"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
             android:text="Clean Code"
             android:textColor="@android:color/black"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:gravity="center"/>
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
         <!-- Autor -->
         <TextView
             android:id="@+id/tvAutor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tvTitulo"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
             android:text="Robert C. Martin"
             android:textColor="#6B7280"
-            android:textSize="13sp"
-            android:gravity="center"/>
+            android:textSize="13sp" />
 
-        <!-- Card Progresso -->
+        <!-- Etiqueta de Status Atual -->
+        <TextView
+            android:id="@+id/tvStatusAtual"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_input"
+            android:paddingLeft="14dp"
+            android:paddingTop="4dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="4dp"
+            android:text="Lendo"
+            android:textColor="#1976D2"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Card 1: Progresso + Porcentagem -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardProgresso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tvAutor"
             android:layout_marginTop="20dp"
+            app:cardBackgroundColor="#F9FAFB"
             app:cardCornerRadius="10dp"
-            app:cardElevation="0dp"
-            app:cardBackgroundColor="#F9FAFB">
+            app:cardElevation="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="12dp">
+                android:padding="14dp">
 
-                <TextView
-                    android:id="@+id/tvProgresso"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Progresso: 120 / 450 pág."
-                    android:textColor="#6B7280"
-                    android:textSize="12sp"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvProgresso"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Progresso: 120 / 450 pág."
+                        android:textColor="#6B7280"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvPorcentagem"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="27%"
+                        android:textColor="#5048E5"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <ProgressBar
                     android:id="@+id/progressLeitura"
@@ -117,57 +149,133 @@
                     android:layout_marginTop="8dp"
                     android:max="450"
                     android:progress="120"
-                    android:progressTint="#5048E5"
-                    android:progressBackgroundTint="#E5E7EB"/>
-
+                    android:progressBackgroundTint="#96A2F3"
+                    android:progressTint="#5048E5" />
             </LinearLayout>
-
         </androidx.cardview.widget.CardView>
 
-        <!-- Card Nota -->
+        <!-- Card 2: Nota em Estrelas -->
         <androidx.cardview.widget.CardView
-            android:id="@+id/cardNota"
+            android:id="@+id/cardAvaliacao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/cardProgresso"
             android:layout_marginTop="12dp"
+            app:cardBackgroundColor="#F9FAFB"
             app:cardCornerRadius="10dp"
-            app:cardElevation="0dp"
-            app:cardBackgroundColor="#F9FAFB">
+            app:cardElevation="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="12dp">
+                android:padding="14dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Nota:"
-                    android:textColor="#374151"
-                    android:textStyle="bold"
-                    android:textSize="13sp"/>
-
-                <TextView
-                    android:id="@+id/tvNota"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="Leitura obrigatória para engenheiros de software focados em qualidade."
-                    android:textColor="#4B5563"
-                    android:textSize="12sp"/>
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Nota:"
+                        android:textColor="#374151"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvValorNota"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.0 / 5.0"
+                        android:textColor="#6B7280"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <RatingBar
+                    android:id="@+id/ratingBarNota"
+                    style="?android:attr/ratingBarStyleIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:isIndicator="false"
+                    android:numStars="5"
+                    android:progressBackgroundTint="#D1D5DB"
+                    android:progressTint="#F59E0B"
+                    android:rating="0"
+                    android:secondaryProgressTint="#F59E0B"
+                    android:stepSize="0.5" />
             </LinearLayout>
-
         </androidx.cardview.widget.CardView>
 
-        <!-- Botão Atualizar -->
+        <!-- Card 3: Comentários -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardComentarios"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="#F9FAFB"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Comentários:"
+                        android:textColor="#374151"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btEditarComentario"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:padding="4dp"
+                        android:text="+ Editar"
+                        android:textColor="#5048E5"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvComentarios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Leitura obrigatória para engenheiros de software focados em qualidade."
+                    android:textColor="#4B5563"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Espaçador flexível para empurrar o botão para o rodapé sem sobrepor os cards -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Botão Atualizar Progresso e Status -->
         <Button
             android:id="@+id/btAtualizarProgresso"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_alignParentBottom="true"
             android:layout_marginTop="24dp"
             android:backgroundTint="@color/Roxo_Fundo"
             android:text="@string/BtnProgresso"
@@ -175,6 +283,6 @@
             android:textColor="@android:color/white"
             android:textStyle="bold" />
 
-    </RelativeLayout>
+    </LinearLayout>
 
 </ScrollView>
