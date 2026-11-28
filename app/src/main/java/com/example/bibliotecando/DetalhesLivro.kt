@@ -28,18 +28,21 @@ import java.util.Locale
 
 class DetalhesLivro : AppCompatActivity() {
 
+    // Conexão com o banco de dados Firebase Firestore
     private val db = FirebaseFirestore.getInstance()
+
+    // Identificação do livro selecionado e localização da capa
     private var livroId: String = ""
     private var capaUriAtual: String? = null
 
-    // Variáveis de controle do livro
+    // Variáveis que controlam as informações da leitura
     private var paginasLidas = 0
     private var totalPaginas = 0
     private var statusAtual = "Lendo"
     private var notaAtual = 0.0f
     private val listaComentarios = mutableListOf<String>()
 
-    // Componentes da tela
+    // Componentes visuais da tela
     private lateinit var imgCapa: ImageView
     private lateinit var tvTitulo: TextView
     private lateinit var tvAutor: TextView
@@ -56,13 +59,12 @@ class DetalhesLivro : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalhes_livro)
 
-        // Referências do cabeçalho e capa
+        // Vincula os componentes do XML às variáveis do Kotlin
         val btVoltar = findViewById<TextView>(R.id.btVoltar)
         imgCapa = findViewById(R.id.imgCapa)
         tvTitulo = findViewById(R.id.tvTitulo)
         tvAutor = findViewById(R.id.tvAutor)
 
-        // Referências de progresso, status e nota
         tvStatusAtual = findViewById(R.id.tvStatusAtual)
         tvProgresso = findViewById(R.id.tvProgresso)
         tvPorcentagem = findViewById(R.id.tvPorcentagem)
@@ -71,15 +73,16 @@ class DetalhesLivro : AppCompatActivity() {
         ratingBarNota = findViewById(R.id.ratingBarNota)
         tvValorNota = findViewById(R.id.tvValorNota)
 
-        // Referências de comentários e botões de ação
         tvSemComentarios = findViewById(R.id.tvSemComentarios)
         containerComentarios = findViewById(R.id.containerComentarios)
         val btAdicionarComentario = findViewById<TextView>(R.id.btAdicionarComentario)
         val btAtualizarProgresso = findViewById<Button>(R.id.btAtualizarProgresso)
         val btExcluirLivro = findViewById<ImageView>(R.id.btExcluirLivro)
 
-        // Recupera o ID enviado pela MinhaEstante
+        // Recebe o ID do livro enviado pela tela MinhaEstante
         livroId = intent.getStringExtra("livroId") ?: ""
+
+        // Verifica se o ID foi recebido para carregar os dados do livro
         if (livroId.isNotEmpty()) {
             carregarDadosDoLivro()
         } else {
@@ -87,12 +90,12 @@ class DetalhesLivro : AppCompatActivity() {
             finish()
         }
 
-        // Botão voltar
+        // Retorna para a tela anterior
         btVoltar.setOnClickListener {
             finish()
         }
 
-        // Atualização da nota em estrelas
+        // Salva a avaliação do livro no Firestore quando as estrelas são alteradas
         ratingBarNota.setOnRatingBarChangeListener { _, rating, fromUser ->
             if (fromUser && livroId.isNotEmpty()) {
                 notaAtual = rating
@@ -109,7 +112,7 @@ class DetalhesLivro : AppCompatActivity() {
             }
         }
 
-        // Adicionar novo comentário à lista
+        // Abre uma janela para o usuário adicionar um comentário sobre o livro
         btAdicionarComentario.setOnClickListener {
             val container = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -131,14 +134,18 @@ class DetalhesLivro : AppCompatActivity() {
                 .setView(container)
                 .setPositiveButton("Salvar") { _, _ ->
                     val textoDigitado = campoComentario.text.toString().trim()
+
+                    // Impede salvar comentários vazios
                     if (textoDigitado.isEmpty()) {
                         Toast.makeText(this, "Digite um comentário antes de salvar!", Toast.LENGTH_SHORT).show()
                         return@setPositiveButton
                     }
 
+                    // Registra a data e a página atual junto ao comentário
                     val dataHoje = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
                     val comentarioFormatado = "$dataHoje (Pág. $paginasLidas) • $textoDigitado"
 
+                    // Salva o comentário no banco de dados
                     if (livroId.isNotEmpty()) {
                         db.collection("livros").document(livroId)
                             .update("comentarios", FieldValue.arrayUnion(comentarioFormatado))
@@ -156,7 +163,7 @@ class DetalhesLivro : AppCompatActivity() {
                 .show()
         }
 
-        // Atualizar Progresso + Status
+        // Abre a janela para alterar o status e a quantidade de páginas lidas
         btAtualizarProgresso.setOnClickListener {
             val container = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -170,6 +177,7 @@ class DetalhesLivro : AppCompatActivity() {
                 setPadding(0, 0, 0, 12)
             }
 
+            // Opções disponíveis para o status do livro
             val opcoesStatus = arrayOf("Lendo", "Lido", "Quero ler", "Minha Estante")
             val campoStatus = AutoCompleteTextView(this).apply {
                 setBackgroundResource(R.drawable.bg_input)
@@ -199,7 +207,7 @@ class DetalhesLivro : AppCompatActivity() {
                 setPadding(32, 24, 32, 24)
             }
 
-            // <--- ATUALIZADO (Parte 1): Sincroniza páginas ao trocar o status no menu
+            // Ajusta automaticamente as páginas conforme o status escolhido
             campoStatus.setOnItemClickListener { _, _, position, _ ->
                 when (opcoesStatus[position]) {
                     "Lido" -> campoPaginas.setText(totalPaginas.toString())
@@ -225,6 +233,7 @@ class DetalhesLivro : AppCompatActivity() {
                     val novaPagina = campoPaginas.text.toString().toIntOrNull()
                     val novoStatus = campoStatus.text.toString().trim()
 
+                    // Valida se a quantidade de páginas está dentro do limite do livro
                     if (novaPagina == null || novaPagina < 0 || novaPagina > totalPaginas) {
                         Toast.makeText(
                             this,
@@ -234,7 +243,7 @@ class DetalhesLivro : AppCompatActivity() {
                     } else {
                         paginasLidas = novaPagina
 
-                        // <--- ATUALIZADO (Parte 2): Define o status automaticamente pelas páginas lidas
+                        // Define o status automaticamente de acordo com o progresso
                         statusAtual = when {
                             paginasLidas == totalPaginas -> "Lido"
                             paginasLidas > 0 -> "Lendo"
@@ -242,8 +251,10 @@ class DetalhesLivro : AppCompatActivity() {
                             else -> "Minha Estante"
                         }
 
+                        // Atualiza as informações exibidas na tela
                         atualizarTela()
 
+                        // Salva o novo progresso e status no Firestore
                         if (livroId.isNotEmpty()) {
                             db.collection("livros").document(livroId)
                                 .update(
@@ -265,7 +276,7 @@ class DetalhesLivro : AppCompatActivity() {
                 .show()
         }
 
-        // Botão Excluir Livro com confirmação
+        // Solicita confirmação antes de excluir o livro
         btExcluirLivro.setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Excluir Livro")
@@ -278,6 +289,7 @@ class DetalhesLivro : AppCompatActivity() {
         }
     }
 
+    // Busca no Firestore os dados do livro selecionado e preenche a tela
     private fun carregarDadosDoLivro() {
         db.collection("livros").document(livroId)
             .get()
@@ -292,18 +304,22 @@ class DetalhesLivro : AppCompatActivity() {
                     notaAtual = livro.nota
                     capaUriAtual = livro.capaUri
 
+                    // Preenche a avaliação e o valor da nota
                     ratingBarNota.rating = notaAtual
                     tvValorNota.text = String.format("%.1f / 5.0", notaAtual)
 
-                    // Carrega a lista de comentários (e aproveita comentário antigo, se existir)
+                    // Recupera os comentários salvos, incluindo o campo antigo se necessário
                     listaComentarios.clear()
                     listaComentarios.addAll(livro.comentarios)
                     if (listaComentarios.isEmpty() && livro.comentario.isNotBlank()) {
                         listaComentarios.add(livro.comentario)
                     }
-                    renderizarComentarios()
 
+                    // Exibe os comentários e a capa do livro
+                    renderizarComentarios()
                     carregarCapaComSeguranca(livro.capaUri)
+
+                    // Atualiza o progresso e o status na interface
                     atualizarTela()
                 } else {
                     Toast.makeText(this, "Dados do livro indisponíveis.", Toast.LENGTH_SHORT).show()
@@ -314,9 +330,11 @@ class DetalhesLivro : AppCompatActivity() {
             }
     }
 
+    // Monta visualmente a lista de comentários na tela
     private fun renderizarComentarios() {
         containerComentarios.removeAllViews()
 
+        // Exibe uma mensagem quando não existem comentários
         if (listaComentarios.isEmpty()) {
             tvSemComentarios.visibility = View.VISIBLE
             containerComentarios.visibility = View.GONE
@@ -326,6 +344,7 @@ class DetalhesLivro : AppCompatActivity() {
         tvSemComentarios.visibility = View.GONE
         containerComentarios.visibility = View.VISIBLE
 
+        // Cria um componente visual para cada comentário
         listaComentarios.forEachIndexed { index, textoComentario ->
             val itemLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -351,6 +370,7 @@ class DetalhesLivro : AppCompatActivity() {
                 )
             }
 
+            // Botão para remover um comentário específico
             val btRemoverItem = TextView(this).apply {
                 text = "×"
                 setTextColor(Color.parseColor("#9CA3AF"))
@@ -367,6 +387,7 @@ class DetalhesLivro : AppCompatActivity() {
         }
     }
 
+    // Remove um comentário do Firestore após a confirmação do usuário
     private fun removerComentario(comentarioParaRemover: String) {
         AlertDialog.Builder(this)
             .setTitle("Remover Comentário")
@@ -384,12 +405,14 @@ class DetalhesLivro : AppCompatActivity() {
             .show()
     }
 
+    // Exclui o registro do livro no Firestore e tenta apagar sua capa local
     private fun excluirLivro() {
         if (livroId.isEmpty()) return
 
         db.collection("livros").document(livroId)
             .delete()
             .addOnSuccessListener {
+
                 // Apaga também a cópia local da capa, se existir
                 try {
                     capaUriAtual?.let { uriStr ->
@@ -409,6 +432,7 @@ class DetalhesLivro : AppCompatActivity() {
             }
     }
 
+    // Carrega a imagem da capa usando o endereço armazenado
     private fun carregarCapaComSeguranca(capaUriString: String?) {
         imgCapa.setImageDrawable(null)
         if (!capaUriString.isNullOrEmpty()) {
@@ -424,6 +448,7 @@ class DetalhesLivro : AppCompatActivity() {
         }
     }
 
+    // Atualiza o progresso, a porcentagem, a barra e a cor do status na tela
     private fun atualizarTela() {
         val porcentagem = if (totalPaginas > 0) (paginasLidas * 100) / totalPaginas else 0
 
@@ -434,12 +459,15 @@ class DetalhesLivro : AppCompatActivity() {
         progressLeitura.progress = paginasLidas
 
         tvStatusAtual.text = statusAtual
+
+        // Define uma cor diferente para cada status de leitura
         val corStatus = when (statusAtual) {
             "Lendo" -> Color.parseColor("#1976D2")
             "Lido" -> Color.parseColor("#2E7D32")
             "Quero ler" -> Color.parseColor("#F57C00")
             else -> Color.parseColor("#8E24AA")
         }
+
         tvStatusAtual.setTextColor(corStatus)
     }
 }

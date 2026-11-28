@@ -13,6 +13,7 @@ import kotlinx.coroutines.launch
 import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -23,21 +24,26 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        // Localiza a barra de progresso no XML
         val progressBar = findViewById<ProgressBar>(R.id.pgb)
 
+        // Executa o carregamento da Splash Screen
         lifecycleScope.launch {
+
+            // Define o tempo total de carregamento: 3 segundos
             val tempoTotalMs = 3000L
             val passos = 100
             val tempoPorPasso = tempoTotalMs / passos
 
+            // Atualiza a barra de progresso gradualmente
             for (i in 1..passos) {
                 delay(tempoPorPasso)
                 progressBar.progress = i
             }
 
+            // Abre a tela de Login após o carregamento
             val intent = Intent(this@MainActivity, Login::class.java)
             startActivity(intent)
-
             finish()
         }
     }

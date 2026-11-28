@@ -20,6 +20,7 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class MinhaEstante : AppCompatActivity() {
 
+    // Conexão com o banco de dados Firebase Firestore
     private val db = FirebaseFirestore.getInstance()
 
     // Cores individuais de cada categoria
@@ -29,13 +30,14 @@ class MinhaEstante : AppCompatActivity() {
     private val corMinhaEstante = Color.parseColor("#8E24AA")
     private val corInativa = Color.parseColor("#A0A4B0")
 
+    // Componentes principais da tela
     private lateinit var btSair: LinearLayout
     private lateinit var fabAdd: FloatingActionButton
     private lateinit var rvLivros: RecyclerView
     private lateinit var livroAdapter: LivroAdapter
     private lateinit var txtEmptyState: TextView
 
-    // Abas
+    // Abas de categorias
     private lateinit var tabLendo: LinearLayout
     private lateinit var tabLidos: LinearLayout
     private lateinit var tabQueroLer: LinearLayout
@@ -47,7 +49,7 @@ class MinhaEstante : AppCompatActivity() {
     private lateinit var txtQueroLer: TextView
     private lateinit var txtMinhaEstante: TextView
 
-    // Linhas indicadoras das abas
+    // Linhas indicadoras das abas selecionadas
     private lateinit var lineLendo: View
     private lateinit var lineLidos: View
     private lateinit var lineQueroLer: View
@@ -61,6 +63,7 @@ class MinhaEstante : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_minha_estante)
 
+        // Ajusta os espaços da tela para não sobrepor as barras do Android
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val lateralPadding = (24 * resources.displayMetrics.density).toInt()
@@ -68,14 +71,15 @@ class MinhaEstante : AppCompatActivity() {
             insets
         }
 
-        // Referências principais
+        // Conecta os componentes do XML às variáveis Kotlin
         btSair = findViewById(R.id.layoutLogout)
         fabAdd = findViewById(R.id.fabAdd)
         rvLivros = findViewById(R.id.rvLivros)
         txtEmptyState = findViewById(R.id.txtEmptyState)
 
-        // Configuração do RecyclerView
+        // Configura o RecyclerView e o Adapter para exibir os livros
         livroAdapter = LivroAdapter(emptyList()) { livroClicado ->
+            // Abre os detalhes do livro selecionado, enviando seu ID
             val intent = Intent(this, DetalhesLivro::class.java).apply {
                 putExtra("livroId", livroClicado.id)
             }
@@ -84,23 +88,25 @@ class MinhaEstante : AppCompatActivity() {
         rvLivros.layoutManager = LinearLayoutManager(this)
         rvLivros.adapter = livroAdapter
 
-        // Referências das 4 abas
+        // Localiza as quatro abas de categorias
         tabLendo = findViewById(R.id.tabLendo)
         tabLidos = findViewById(R.id.tabLidos)
         tabQueroLer = findViewById(R.id.tabQueroLer)
         tabMinhaEstante = findViewById(R.id.tabMinhaEstante)
 
+        // Localiza os textos das abas
         txtLendo = findViewById(R.id.txtLendo)
         txtLidos = findViewById(R.id.txtLidos)
         txtQueroLer = findViewById(R.id.txtQueroLer)
         txtMinhaEstante = findViewById(R.id.txtMinhaEstante)
 
+        // Localiza as linhas indicadoras das abas
         lineLendo = findViewById(R.id.lineLendo)
         lineLidos = findViewById(R.id.lineLidos)
         lineQueroLer = findViewById(R.id.lineQueroLer)
         lineMinhaEstante = findViewById(R.id.lineMinhaEstante)
 
-        // Cliques nas abas
+        // Ao clicar em uma aba, altera a seleção e filtra os livros
         tabLendo.setOnClickListener {
             selecionarAba(txtLendo, lineLendo, corLendo)
             carregarLivrosPorAba("Lendo")
@@ -118,12 +124,12 @@ class MinhaEstante : AppCompatActivity() {
             carregarLivrosPorAba("Minha Estante")
         }
 
-        // Botão adicionar livro
+        // Abre a tela de cadastro de um novo livro
         fabAdd.setOnClickListener {
             startActivity(Intent(this, NovoLivro::class.java))
         }
 
-        // Botão sair
+        // Confirmação antes de encerrar a sessão e voltar ao login
         btSair.setOnClickListener {
             AlertDialog.Builder(this)
                 .setTitle("Encerrar Sessão")
@@ -139,18 +145,22 @@ class MinhaEstante : AppCompatActivity() {
         }
     }
 
+    // Atualiza a lista sempre que o usuário retorna para a estante
     override fun onResume() {
         super.onResume()
         carregarLivrosPorAba(statusAbaAtual)
     }
 
+    // Consulta o Firebase e busca somente os livros do status selecionado
     private fun carregarLivrosPorAba(statusFiltro: String) {
         statusAbaAtual = statusFiltro
 
         db.collection("livros")
-            .whereEqualTo("status", statusFiltro)
+            .whereEqualTo("status", statusFiltro) // Filtro pelo status do livro
             .get()
             .addOnSuccessListener { documentos ->
+
+                // Converte os documentos do Firebase em objetos da classe Livro
                 val lista = documentos.mapNotNull { doc ->
                     try {
                         doc.toObject(Livro::class.java).apply { id = doc.id }
@@ -159,8 +169,10 @@ class MinhaEstante : AppCompatActivity() {
                     }
                 }
 
+                // Atualiza os dados exibidos no RecyclerView
                 livroAdapter.atualizarLista(lista)
 
+                // Exibe uma mensagem quando não existem livros na categoria
                 if (lista.isEmpty()) {
                     rvLivros.visibility = View.GONE
                     txtEmptyState.visibility = View.VISIBLE
@@ -171,14 +183,18 @@ class MinhaEstante : AppCompatActivity() {
                 }
             }
             .addOnFailureListener { e ->
+                // Informa ao usuário caso ocorra um erro na consulta
                 Toast.makeText(this, "Erro ao carregar livros: ${e.message}", Toast.LENGTH_SHORT).show()
             }
     }
 
+    // Controla visualmente qual aba está selecionada
     private fun selecionarAba(textoAtivo: TextView, linhaAtiva: View, corAtiva: Int) {
+
         val todosTextos = listOf(txtLendo, txtLidos, txtQueroLer, txtMinhaEstante)
         val todasLinhas = listOf(lineLendo, lineLidos, lineQueroLer, lineMinhaEstante)
 
+        // Deixa todas as abas inativas
         todosTextos.forEach {
             it.setTextColor(corInativa)
             it.setTypeface(null, Typeface.NORMAL)
@@ -187,6 +203,7 @@ class MinhaEstante : AppCompatActivity() {
             it.setBackgroundColor(Color.TRANSPARENT)
         }
 
+        // Destaca a aba selecionada com sua cor e texto em negrito
         textoAtivo.setTextColor(corAtiva)
         textoAtivo.setTypeface(null, Typeface.BOLD)
         linhaAtiva.setBackgroundColor(corAtiva)

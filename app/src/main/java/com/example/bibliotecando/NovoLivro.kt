@@ -17,8 +17,10 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class NovoLivro : AppCompatActivity() {
 
+    // Conexão com o banco de dados Firebase Firestore
     private val db = FirebaseFirestore.getInstance()
 
+    // Componentes da tela
     private lateinit var btVoltar: TextView
     private lateinit var btSalvarLivro: Button
     private lateinit var etTitulo: EditText
@@ -29,13 +31,18 @@ class NovoLivro : AppCompatActivity() {
     private lateinit var ivCapaPreview: ImageView
     private lateinit var tvTextoCapa: TextView
 
+    // Guarda o endereço da imagem selecionada
     private var capaUri: Uri? = null
 
+    // Abre a galeria e recebe a imagem escolhida pelo usuário
     private val selecionarImagemLauncher = registerForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
+
+            // Copia a imagem para o armazenamento interno do aplicativo
             val uriLocal = copiarImagemParaArmazenamentoInterno(uri)
+
             if (uriLocal != null) {
                 capaUri = uriLocal
                 ivCapaPreview.setImageURI(uriLocal)
@@ -46,15 +53,20 @@ class NovoLivro : AppCompatActivity() {
         }
     }
 
+    // Copia a imagem selecionada para a memória interna do aplicativo
     private fun copiarImagemParaArmazenamentoInterno(uriOrigem: Uri): Uri? {
         return try {
             val arquivoDestino = java.io.File(filesDir, "capa_${System.currentTimeMillis()}.jpg")
+
             contentResolver.openInputStream(uriOrigem)?.use { input ->
                 arquivoDestino.outputStream().use { output ->
                     input.copyTo(output)
                 }
             }
+
+            // Retorna o endereço local da imagem salva
             Uri.fromFile(arquivoDestino)
+
         } catch (e: Exception) {
             null
         }
@@ -64,7 +76,7 @@ class NovoLivro : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_novo_livro)
 
-        // Inicialização dos componentes
+        // Conecta os componentes do XML às variáveis Kotlin
         btVoltar = findViewById(R.id.btVoltar)
         btSalvarLivro = findViewById(R.id.btSalvarLivro)
         etTitulo = findViewById(R.id.etTitulo)
@@ -76,44 +88,53 @@ class NovoLivro : AppCompatActivity() {
         ivCapaPreview = findViewById(R.id.ivCapaPreview)
         tvTextoCapa = findViewById(R.id.tvTextoCapa)
 
-        // Configuração do Status
+        // Configura as opções de status disponíveis para o livro
         val opcoesStatus = arrayOf("Lendo", "Lido", "Quero ler", "Minha Estante")
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, opcoesStatus)
         spStatus.setAdapter(adapter)
         spStatus.setText(opcoesStatus[0], false)
 
+        // Abre a lista de opções ao clicar ou selecionar o campo de status
         spStatus.setOnClickListener { spStatus.showDropDown() }
         spStatus.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) spStatus.showDropDown()
         }
 
-        // Clique para abrir a galeria filtrando apenas imagens
+        // Abre a galeria filtrando apenas imagens
         layoutSelecionarCapa.setOnClickListener {
             selecionarImagemLauncher.launch("image/*")
         }
 
-        // Botão voltar
+        // Retorna para a tela anterior
         btVoltar.setOnClickListener {
             finish()
         }
 
-        // Botão salvar
+        // Botão responsável por validar e cadastrar o livro
         btSalvarLivro.setOnClickListener {
+
+            // Captura os dados informados pelo usuário
             val titulo = etTitulo.text.toString().trim()
             val autor = etAutor.text.toString().trim()
             val status = spStatus.text.toString().trim()
             val totalPaginas = etTotalPaginas.text.toString().toIntOrNull()
 
+            // Valida os campos obrigatórios
             if (titulo.isEmpty() || autor.isEmpty()) {
                 Toast.makeText(this, "Preencha o Título e o Autor!", Toast.LENGTH_SHORT).show()
+
             } else if (totalPaginas == null || totalPaginas <= 0) {
                 Toast.makeText(this, "Informe uma Quantidade Válida de Páginas!", Toast.LENGTH_SHORT).show()
+
             } else {
-                // 3. ENTRA AQUI (substituindo o antigo bloco de Intent/setResult)
+
+                // Desabilita o botão para evitar cliques duplicados durante o cadastro
                 btSalvarLivro.isEnabled = false
 
+                // Se o livro já estiver lido, considera todas as páginas como lidas
                 val paginasIniciais = if (status == "Lido") totalPaginas else 0
 
+                // Cria um objeto Livro com os dados preenchidos
                 val novoLivro = Livro(
                     titulo = titulo,
                     autor = autor,
@@ -123,15 +144,24 @@ class NovoLivro : AppCompatActivity() {
                     capaUri = capaUri?.toString() ?: ""
                 )
 
+                // Envia o novo livro para a coleção "livros" no Firebase
                 db.collection("livros")
                     .add(novoLivro)
+
                     .addOnSuccessListener { documentReference ->
+
+                        // Salva o ID gerado pelo Firebase dentro do próprio documento
                         documentReference.update("id", documentReference.id)
 
                         Toast.makeText(this, "Livro Cadastrado com Sucesso!", Toast.LENGTH_SHORT).show()
+
+                        // Fecha a tela após o cadastro
                         finish()
                     }
+
                     .addOnFailureListener { e ->
+
+                        // Reativa o botão e informa caso ocorra um erro no cadastro
                         btSalvarLivro.isEnabled = true
                         Toast.makeText(this, "Erro ao salvar: ${e.message}", Toast.LENGTH_SHORT).show()
                     }
