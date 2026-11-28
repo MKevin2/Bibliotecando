@@ -25,7 +25,6 @@ class NovoLivro : AppCompatActivity() {
     private lateinit var etAutor: EditText
     private lateinit var etTotalPaginas: EditText
     private lateinit var spStatus: AutoCompleteTextView
-
     private lateinit var layoutSelecionarCapa: LinearLayout
     private lateinit var ivCapaPreview: ImageView
     private lateinit var tvTextoCapa: TextView
@@ -36,11 +35,28 @@ class NovoLivro : AppCompatActivity() {
         ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
         if (uri != null) {
-            capaUri = uri
-            ivCapaPreview.setImageURI(uri)
-            ivCapaPreview.visibility = View.VISIBLE
-            tvTextoCapa.text = "Capa selecionada (Toque para Alterar)"
-            tvTextoCapa.setTextColor(android.graphics.Color.parseColor("#1F2937"))
+            val uriLocal = copiarImagemParaArmazenamentoInterno(uri)
+            if (uriLocal != null) {
+                capaUri = uriLocal
+                ivCapaPreview.setImageURI(uriLocal)
+                ivCapaPreview.visibility = View.VISIBLE
+                tvTextoCapa.text = "Capa selecionada (Toque para alterar)"
+                tvTextoCapa.setTextColor(android.graphics.Color.parseColor("#1F2937"))
+            }
+        }
+    }
+
+    private fun copiarImagemParaArmazenamentoInterno(uriOrigem: Uri): Uri? {
+        return try {
+            val arquivoDestino = java.io.File(filesDir, "capa_${System.currentTimeMillis()}.jpg")
+            contentResolver.openInputStream(uriOrigem)?.use { input ->
+                arquivoDestino.outputStream().use { output ->
+                    input.copyTo(output)
+                }
+            }
+            Uri.fromFile(arquivoDestino)
+        } catch (e: Exception) {
+            null
         }
     }
 

@@ -1,5 +1,6 @@
 package com.example.bibliotecando
 
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
@@ -31,14 +32,20 @@ class LivroAdapter(
         holder.tvTitulo.text = livro.titulo
         holder.tvSubtitulo.text = "${livro.autor} • Pág. ${livro.paginasLidas}/${livro.totalPaginas}"
 
+        // Limpa a imagem anterior (evita imagens trocadas ao rolar a lista)
+        holder.ivCapa.setImageDrawable(null)
+
         if (!livro.capaUri.isNullOrEmpty()) {
             try {
-                holder.ivCapa.setImageURI(Uri.parse(livro.capaUri))
+                val uri = Uri.parse(livro.capaUri)
+                holder.itemView.context.contentResolver.openInputStream(uri)?.use { stream ->
+                    val bitmap = BitmapFactory.decodeStream(stream)
+                    holder.ivCapa.setImageBitmap(bitmap)
+                }
             } catch (e: Exception) {
+                // Caso a URI temporária tenha expirado, mantém apenas o fundo cinza sem quebrar o app
                 holder.ivCapa.setImageDrawable(null)
             }
-        } else {
-            holder.ivCapa.setImageDrawable(null)
         }
 
         holder.itemView.setOnClickListener {

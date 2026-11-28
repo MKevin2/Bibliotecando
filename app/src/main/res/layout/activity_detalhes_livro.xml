@@ -45,12 +45,19 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <View
+            <ImageView
+                android:id="@+id/btExcluirLivro"
                 android:layout_width="32dp"
-                android:layout_height="32dp" />
+                android:layout_height="32dp"
+                android:clickable="true"
+                android:contentDescription="Excluir Livro"
+                android:focusable="true"
+                android:padding="4dp"
+                android:src="@android:drawable/ic_menu_delete"
+                app:tint="#DC2626" />
         </LinearLayout>
 
-        <!-- Capa do Livro (ImageView para suportar imagem da galeria) -->
+        <!-- Capa do Livro -->
         <ImageView
             android:id="@+id/imgCapa"
             android:layout_width="80dp"
@@ -67,7 +74,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:gravity="center"
-            android:text="Clean Code"
+            android:text="Título do Livro"
             android:textColor="@android:color/black"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -79,7 +86,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:gravity="center"
-            android:text="Robert C. Martin"
+            android:text="Autor"
             android:textColor="#6B7280"
             android:textSize="13sp" />
 
@@ -127,7 +134,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Progresso: 120 / 450 pág."
+                        android:text="Progresso: 0 / 0 pág."
                         android:textColor="#6B7280"
                         android:textSize="12sp" />
 
@@ -135,8 +142,8 @@
                         android:id="@+id/tvPorcentagem"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="27%"
-                        android:textColor="#5048E5"
+                        android:text="0%"
+                        android:textColor="#673AB7"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -147,10 +154,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="8dp"
                     android:layout_marginTop="8dp"
-                    android:max="450"
-                    android:progress="120"
+                    android:max="100"
+                    android:progress="0"
                     android:progressBackgroundTint="#96A2F3"
-                    android:progressTint="#5048E5" />
+                    android:progressTint="#673AB7" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
@@ -210,7 +217,7 @@
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Card 3: Comentários -->
+        <!-- Card 3: Múltiplos Comentários -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardComentarios"
             android:layout_width="match_parent"
@@ -242,30 +249,38 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/btEditarComentario"
+                        android:id="@+id/btAdicionarComentario"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
                         android:padding="4dp"
-                        android:text="+ Editar"
-                        android:textColor="#5048E5"
+                        android:text="+ Adicionar"
+                        android:textColor="#673AB7"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
                 <TextView
-                    android:id="@+id/tvComentarios"
+                    android:id="@+id/tvSemComentarios"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Leitura obrigatória para engenheiros de software focados em qualidade."
-                    android:textColor="#4B5563"
+                    android:text="Nenhum comentário adicionado."
+                    android:textColor="#9CA3AF"
                     android:textSize="12sp" />
+
+                <LinearLayout
+                    android:id="@+id/containerComentarios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Espaçador flexível para empurrar o botão para o rodapé sem sobrepor os cards -->
+        <!-- Espaçador flexível -->
         <View
             android:layout_width="match_parent"
             android:layout_height="0dp"

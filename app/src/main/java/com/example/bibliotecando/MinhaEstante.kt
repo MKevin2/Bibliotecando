@@ -147,30 +147,20 @@ class MinhaEstante : AppCompatActivity() {
     private fun carregarLivrosPorAba(statusFiltro: String) {
         statusAbaAtual = statusFiltro
 
-        val query = if (statusFiltro == "Minha Estante") {
-            db.collection("livros")
-        } else {
-            db.collection("livros").whereEqualTo("status", statusFiltro)
-        }
-
-        query.get()
+        db.collection("livros")
+            .whereEqualTo("status", statusFiltro)
+            .get()
             .addOnSuccessListener { documentos ->
                 val lista = documentos.mapNotNull { doc ->
                     try {
-                        // Tenta converter o documento com segurança
-                        val livro = doc.toObject(Livro::class.java)
-                        livro.id = doc.id
-                        livro
+                        doc.toObject(Livro::class.java).apply { id = doc.id }
                     } catch (e: Exception) {
-                        // Se algum documento corrompido/divergente falhar, ele é ignorado em vez de quebrar o app
                         null
                     }
                 }
 
-                // Atualiza o adaptador com a lista tratada
                 livroAdapter.atualizarLista(lista)
 
-                // Alterna a visibilidade entre a lista e a mensagem de vazio de forma limpa
                 if (lista.isEmpty()) {
                     rvLivros.visibility = View.GONE
                     txtEmptyState.visibility = View.VISIBLE

@@ -1,15 +1,14 @@
 package com.example.bibliotecando
 
-import com.google.firebase.firestore.Exclude
-
 data class Livro(
-    @get:Exclude var id: String = "",
-    var titulo: String = "",
-    var autor: String = "",
-    var totalPaginas: Int = 0,
-    var paginasLidas: Int = 0,
-    var status: String = "",
-    var comentario: String = "",
-    var nota: Int = 0,
-    var capaUri: String = ""
+    var id: String = "",
+    val titulo: String = "",
+    val autor: String = "",
+    val totalPaginas: Int = 0,
+    val paginasLidas: Int = 0,
+    val status: String = "Lendo",
+    val nota: Float = 0.0f,
+    val comentario: String = "",
+    val comentarios: List<String> = emptyList(),
+    val capaUri: String? = null
 )
